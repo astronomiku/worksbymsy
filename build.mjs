@@ -51,7 +51,7 @@ function header(rel, current) {
 }
 function footer(rel) {
   return `<footer class="sitefoot"><span>© ${new Date().getFullYear()} Michiko S. Yamamoto · works by msy</span>` +
-    `<span>Pay by GCash · Ships within the Philippines · International shipping by quote</span>` +
+    `<span>Pay by GCash or BPI · Ships within the Philippines · International shipping by quote</span>` +
     `<span><a href="${rel}pay/">send a payment</a> · <a href="${rel}terms/">terms and copyright</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></span></footer>`;
 }
 function fill(template, values) {
