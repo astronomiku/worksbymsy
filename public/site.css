@@ -18,3 +18,20 @@ a{color:inherit}
 
 .brand img{display:block;width:180px;height:auto}
 @media(max-width:520px){.brand img{width:140px}}
+
+.thoughts .post{padding:0 0 44px;margin:0 0 44px;border-bottom:1px solid #dcded9}
+.thoughts .post:last-of-type{border-bottom:0}
+.thoughts .post-date{display:block;font:13px/1.4 Arial,sans-serif;color:#686e66;letter-spacing:.04em}
+.thoughts .post-title{font:400 30px/1.2 Georgia,serif;margin:6px 0 18px;text-transform:none}
+.thoughts .post-title a{text-decoration:none}
+.thoughts .post-title a:hover{text-decoration:underline}
+.thoughts h1.post-title{font-size:clamp(32px,5vw,44px)}
+.thoughts img{max-width:100%;height:auto}
+.thoughts blockquote{margin:1em 0;padding-left:18px;border-left:3px solid #dcded9;color:#4b514c}
+.thoughts .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font:13px/1 Arial,sans-serif}
+.thoughts .chips a{text-decoration:none;border:1px solid #dcded9;border-radius:999px;padding:6px 11px;color:#4b514c}
+.thoughts .chips a:hover{border-color:#262c27;color:#262c27}
+.thoughts .more{font:14px/1.5 Arial,sans-serif;color:#5e655f}
+.thoughts .topic-list{list-style:none;padding:0}
+.thoughts .topic-list li{margin:6px 0}
+.thoughts .topic-list time{font:13px Arial,sans-serif;color:#686e66;margin-right:10px}

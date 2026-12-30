@@ -101,3 +101,15 @@ With no `APPS_SCRIPT_URL`, the site runs in preview mode and nothing is sent.
   `order()` always re-checks stock, so a stale page can't oversell.
 - The Cloudflare free plan allows 500 builds a month. Auto-publish only builds when
   Products, Shipping or stock actually changed.
+
+## Thoughts (blog)
+
+Posts are written in Pages CMS and saved to the GitHub repo `astronomiku/thoughts` (folder `_posts`).
+Each build downloads that repo and publishes the posts at https://worksbymsy.com/thoughts/
+(same addresses as the old Jekyll blog: /thoughts/YYYY/MM/DD/title/), plus /thoughts/topics/ and an RSS feed at /thoughts/feed.xml.
+
+- Untick "Show on blog" in Pages CMS to hide a post.
+- Pictures uploaded in Pages CMS are copied from the repo's `assets` folder.
+- The Apps Script checks the repo every 15 minutes (`thoughtsVersion_`) and rebuilds the site when there's a new commit.
+  To publish right away instead, run `publishSite` in Apps Script.
+- Local test with a folder copy of the repo: `THOUGHTS_DIR=../thoughts CATALOG_FILE=sample-catalog.json node build.mjs`

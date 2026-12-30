@@ -9,6 +9,8 @@
 import {mkdir, writeFile, readFile, cp, rm, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {Marked} from './lib/marked.mjs';
 
 const require = createRequire(import.meta.url);
 const {storyBlocks} = require('./public/shared.js');
@@ -18,6 +20,9 @@ const SITE = (process.env.SITE_URL || 'https://worksbymsy.com').replace(/\/+$/, 
 const SAMPLE = process.env.CATALOG_FILE;
 const EMAIL = 'michiko@worksbymsy.com';
 const OUT = 'dist';
+// Blog posts are written in Pages CMS and live in this GitHub repo.
+const THOUGHTS_REPO = process.env.THOUGHTS_REPO || 'astronomiku/thoughts';
+const THOUGHTS_DIR = process.env.THOUGHTS_DIR; // local folder instead of downloading (for testing)
 
 if (!API && !SAMPLE) throw Error('Set APPS_SCRIPT_URL (Apps Script web app URL ending in /exec).');
 
@@ -47,7 +52,7 @@ const peso = cents => cents === null ? 'Price on request' :
 function header(rel, current) {
   const link = (href, label, key) => `<a href="${rel}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="site"><a class="brand" href="${rel || './'}"><img src="${rel}msy-logo.png" alt="works by msy" width="180" height="47"><small>Michiko S. Yamamoto</small></a>` +
-    `<nav aria-label="Site">${link(rel ? '' : './', 'shop', 'shop')}${link('apps/', 'apps', 'apps')}${link('about/', 'about', 'about')}</nav></header>`;
+    `<nav aria-label="Site">${link(rel ? '' : './', 'shop', 'shop')}${link('apps/', 'apps', 'apps')}${link('thoughts/', 'thoughts', 'thoughts')}${link('about/', 'about', 'about')}</nav></header>`;
 }
 function footer(rel) {
   return `<footer class="sitefoot"><span>© ${new Date().getFullYear()} Michiko S. Yamamoto · works by msy</span>` +
@@ -150,10 +155,171 @@ for (const name of ['about', 'apps', 'terms', 'pay']) {
   await writeFile(`${OUT}/${name}/index.html`, html);
 }
 
-const pages = ['', 'about/', 'apps/', ...products.map(p => `works/${p.slug}/`)];
+const thoughtPages = await buildThoughts();
+const pages = ['', 'about/', 'apps/', ...thoughtPages, ...products.map(p => `works/${p.slug}/`)];
 await writeFile(`${OUT}/sitemap.xml`, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.map(p => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n') + '\n</urlset>\n');
 await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /pay/\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const files = (await readdir(`${OUT}/img`)).length;
-console.log(`Built ${products.length} works, ${files} images${data.published ? ', catalog from ' + data.published : ''}.`);
+console.log(`Built ${products.length} works, ${thoughtPages.length - 2} posts, ${files} images${data.published ? ', catalog from ' + data.published : ''}.`);
+
+
+// ---------- thoughts (blog) ----------
+// Reads the Jekyll posts that Pages CMS saves in the thoughts repo and publishes them at /thoughts/.
+// Post URLs match the old Jekyll ones: /thoughts/YYYY/MM/DD/slug/
+
+async function thoughtsSource() {
+  if (THOUGHTS_DIR) return THOUGHTS_DIR;
+  const tmp = '.thoughts-src';
+  await rm(tmp, {recursive: true, force: true});
+  await mkdir(tmp, {recursive: true});
+  let last;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(`https://codeload.github.com/${THOUGHTS_REPO}/tar.gz/refs/heads/main`);
+      if (!res.ok) throw Error('HTTP ' + res.status);
+      await writeFile(`${tmp}/repo.tgz`, Buffer.from(await res.arrayBuffer()));
+      execFileSync('tar', ['xzf', 'repo.tgz', '--strip-components=1'], {cwd: tmp});
+      return tmp;
+    } catch (e) {
+      last = e;
+      console.warn(`Thoughts download attempt ${attempt} failed: ${e.message}`);
+      await new Promise(r => setTimeout(r, 3000 * attempt));
+    }
+  }
+  throw Error('Could not download the thoughts posts from GitHub: ' + last.message);
+}
+
+function frontMatter(text) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
+  if (!m) return {meta: {}, body: text};
+  const meta = {};
+  let listKey = null;
+  const unquote = v => {
+    v = v.trim();
+    if (/^".*"$/.test(v)) { try { return JSON.parse(v); } catch (_) { return v.slice(1, -1); } }
+    if (/^'.*'$/.test(v)) return v.slice(1, -1).replace(/''/g, "'");
+    return v;
+  };
+  for (const line of m[1].split(/\r?\n/)) {
+    const item = /^\s+-\s*(.*)$/.exec(line) || /^-\s+(.*)$/.exec(line);
+    if (item && listKey) { meta[listKey].push(unquote(item[1])); continue; }
+    const kv = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
+    if (!kv) continue;
+    const [, key, raw] = kv;
+    if (raw === '') { meta[key] = []; listKey = key; continue; }
+    listKey = null;
+    if (/^\[.*\]$/.test(raw.trim())) meta[key] = raw.trim().slice(1, -1).split(',').map(unquote).filter(Boolean);
+    else meta[key] = unquote(raw);
+  }
+  return {meta, body: m[2]};
+}
+
+// Dates without a time zone are Manila time, like the Jekyll site.
+function manilaDate(value, fallback) {
+  if (value) {
+    let v = String(value).trim().replace(' ', 'T');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) v += 'T00:00';
+    if (!/(Z|[+-]\d{2}:?\d{2})$/.test(v)) v = v.replace(/\s.*$/, '') + '+08:00';
+    v = v.replace(/ ([+-]\d{2})(\d{2})$/, '$1:$2');
+    const d = new Date(v);
+    if (!isNaN(d)) return d;
+  }
+  return fallback;
+}
+function manilaParts(d) {
+  const s = new Date(d.getTime() + 8 * 3600e3).toISOString();
+  return {y: s.slice(0, 4), m: s.slice(5, 7), d: s.slice(8, 10), iso: s.slice(0, 10)};
+}
+function longDate(d) {
+  return d.toLocaleDateString('en-US', {timeZone: 'Asia/Manila', year: 'numeric', month: 'long', day: 'numeric'}).toLowerCase();
+}
+function tagId(t) { return 't-' + encodeURIComponent(t).replace(/%20/g, '-'); }
+
+async function buildThoughts() {
+  const src = await thoughtsSource();
+  const marked = new Marked({gfm: true, breaks: true}); // breaks = kramdown hard_wrap
+  const files = (await readdir(`${src}/_posts`).catch(() => [])).filter(f => /\.(md|markdown|html)$/i.test(f));
+  const posts = [];
+  for (const file of files) {
+    const fm = /^(\d{4})-(\d{2})-(\d{2})-(.+)\.(md|markdown|html)$/i.exec(file);
+    if (!fm) continue;
+    const {meta, body} = frontMatter(await readFile(`${src}/_posts/${file}`, 'utf8'));
+    if (String(meta.published) === 'false') continue;
+    const date = manilaDate(meta.date, new Date(`${fm[1]}-${fm[2]}-${fm[3]}T00:00+08:00`));
+    const slug = fm[4].toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    const parts = manilaParts(date);
+    const path = `thoughts/${parts.y}/${parts.m}/${parts.d}/${slug}/`;
+    const cleaned = body.replace(/\{%-?\s*(raw|endraw)\s*-?%\}/g, '');
+    const html = /\.html$/i.test(file) ? cleaned : marked.parse(cleaned);
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+    const image = /<img[^>]+src="([^"]+)"/.exec(html);
+    const tags = (Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : []).map(t => String(t).trim()).filter(Boolean);
+    posts.push({title: meta.title || slug, date, parts, path, html, text, tags, image: image && image[1]});
+  }
+  posts.sort((a, b) => b.date - a.date);
+
+  // Uploaded pictures: Pages CMS links them as /thoughts/assets/uploads/...
+  await cp(`${src}/assets`, `${OUT}/thoughts/assets`, {recursive: true}).catch(() => {});
+
+  const tmpl = await readFile('src/thoughts.html', 'utf8');
+  const abs = u => !u ? '' : /^https?:/.test(u) ? u : SITE + (u.startsWith('/') ? u : '/' + u);
+  const excerpt = p => p.text.length > 160 ? p.text.slice(0, 160).replace(/\s+\S*$/, '…') : p.text;
+  const chips = (p, rel) => p.tags.length
+    ? `<div class="chips">${p.tags.map(t => `<a href="${rel}thoughts/topics/#${tagId(t)}">${esc(t)}</a>`).join('')}</div>` : '';
+  const page = async (path, rel, values) => {
+    await mkdir(`${OUT}/${path}`, {recursive: true});
+    await writeFile(`${OUT}/${path}index.html`, fill(tmpl, {
+      SITE, REL: rel, CANONICAL: `${SITE}/${path}`, OG_TYPE: 'website',
+      HEADER: header(rel, 'thoughts'), FOOTER: footer(rel), ...values,
+      OG_IMAGE: values.OG_IMAGE ? `<meta property="og:image" content="${esc(values.OG_IMAGE)}">` : ''
+    }));
+  };
+
+  // List page: newest first, whole posts (they're short), like the old blog.
+  await page('thoughts/', '../', {
+    TITLE: 'thoughts · michiko yamamoto', OG_TITLE: 'thoughts', DESCRIPTION: 'thoughts by michiko yamamoto',
+    BODY: '<h1>thoughts</h1>\n' + (posts.length ? posts.map(p =>
+      `<article class="post"><time class="post-date" datetime="${p.parts.iso}">${longDate(p.date)}</time>` +
+      `<h2 class="post-title"><a href="../${p.path}">${esc(p.title)}</a></h2>\n${p.html}${chips(p, '../')}</article>`
+    ).join('\n') : '<p>nothing here yet.</p>') + (posts.length ? '\n<p class="more"><a href="topics/">all topics</a></p>' : '')
+  });
+
+  // One page per post
+  for (const [i, p] of posts.entries()) {
+    const rel = '../../../../../';
+    const newer = posts[i - 1], older = posts[i + 1];
+    const nav = (newer || older) ? `<p class="more">${newer ? `<a href="${rel}${newer.path}">← ${esc(newer.title)}</a>` : ''}` +
+      `${newer && older ? ' · ' : ''}${older ? `<a href="${rel}${older.path}">${esc(older.title)} →</a>` : ''}</p>` : '';
+    await page(p.path, rel, {
+      TITLE: `${esc(p.title)} · thoughts · michiko yamamoto`, OG_TITLE: esc(p.title), OG_TYPE: 'article',
+      DESCRIPTION: esc(excerpt(p)), OG_IMAGE: abs(p.image),
+      BODY: `<article class="post"><time class="post-date" datetime="${p.parts.iso}">${longDate(p.date)}</time>` +
+        `<h1 class="post-title">${esc(p.title)}</h1>\n${p.html}${chips(p, rel)}</article>\n${nav}` +
+        `<p class="more"><a href="${rel}thoughts/">all thoughts</a></p>`
+    });
+  }
+
+  // Topics
+  const topics = new Map();
+  for (const p of posts) for (const t of p.tags) (topics.get(t) || topics.set(t, []).get(t)).push(p);
+  await page('thoughts/topics/', '../../', {
+    TITLE: 'topics · thoughts · michiko yamamoto', OG_TITLE: 'topics', DESCRIPTION: 'thoughts by michiko yamamoto, by topic',
+    BODY: '<h1>topics</h1>\n' + [...topics.keys()].sort().map(t =>
+      `<section id="${tagId(t)}"><h2>${esc(t)}</h2><ul class="topic-list">` +
+      topics.get(t).map(p => `<li><time datetime="${p.parts.iso}">${longDate(p.date)}</time><a href="../../${p.path}">${esc(p.title)}</a></li>`).join('') +
+      '</ul></section>').join('\n')
+  });
+
+  // RSS feed
+  const x = s => esc(s).replace(/'/g, '&apos;');
+  await writeFile(`${OUT}/thoughts/feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>` +
+    `<title>thoughts · michiko yamamoto</title><link>${SITE}/thoughts/</link><description>thoughts by michiko yamamoto</description>\n` +
+    posts.slice(0, 20).map(p => `<item><title>${x(p.title)}</title><link>${SITE}/${p.path}</link><guid>${SITE}/${p.path}</guid>` +
+      `<pubDate>${p.date.toUTCString()}</pubDate><description>${x(p.html.replace(/(src|href)="\//g, `$1="${SITE}/`))}</description></item>`).join('\n') +
+    '\n</channel></rss>\n');
+
+  if (!THOUGHTS_DIR) await rm(src, {recursive: true, force: true});
+  return ['thoughts/', 'thoughts/topics/', ...posts.map(p => p.path)];
+}
