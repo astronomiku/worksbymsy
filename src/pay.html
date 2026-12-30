@@ -63,9 +63,9 @@ form.onsubmit = async e => {
     const image = await shrinkImage(form.shot.files[0]);
     const r = await post({action:'proof', ref:form.ref.value, email:form.email.value, method:payMethod, image});
     if (!r || r.error) throw Error(r && r.error);
-    form.hidden = true;
+    document.querySelectorAll('main > :not(h1):not(#status)').forEach(el => el.hidden = true);
     status.className = 'ok';
-    status.textContent = 'Thank you! I’ll check the payment in GCash and email you once it’s confirmed.';
+    status.textContent = 'Thank you! I’ll check the payment in ' + payMethod + ' and email you once it’s confirmed. If you don’t see my emails, please check your spam or junk folder.';
   } catch (err) {
     status.textContent = err.message || 'The upload did not go through. Please try again.';
     form.send.disabled = false;
