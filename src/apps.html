@@ -7,20 +7,44 @@
 <meta name="description" content="Apps by Michiko Yamamoto: Desktop Lights, Quietly Sudoku and MAS.">
 <link rel="canonical" href="%SITE%/apps/">
 <link rel="stylesheet" href="../site.css">
+<style>
+.app{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:start;padding:28px 0;border-top:1px solid #dcded9}
+.app:first-of-type{border-top:0;padding-top:8px}
+.app img{width:96px;height:96px;object-fit:contain}
+.app h2{margin:0 0 6px}
+.app p{margin:0 0 10px}
+@media(max-width:520px){.app{grid-template-columns:64px 1fr;gap:16px}.app img{width:64px;height:64px}}
+</style>
 </head>
 <body>
 %HEADER%
 <main class="prose">
   <h1>Apps</h1>
-  <h2>Desktop Lights</h2>
-  <p>Animated string lights for your Mac screen, with bulb, colour and placement options in the menu bar.</p>
-  <p><a href="https://desktoplights.app">Visit Desktop Lights</a></p>
-  <h2>Quietly Sudoku</h2>
-  <p>An offline Sudoku game for iPhone, iPad and Mac, with five difficulty levels, hints and no ads.</p>
-  <!-- TODO: add your App Store link: <p><a href="https://apps.apple.com/...">View on the App Store</a></p> -->
-  <h2>MAS</h2>
-  <p>A free app for building and sharing wishlists for any occasion.</p>
-  <p><a href="https://masterwishlist.app">Join for free</a></p>
+  <section class="app">
+    <img src="../icons/desktop-lights.png" alt="Desktop Lights app icon">
+    <div>
+      <h2>Desktop Lights</h2>
+      <p>Hang animated string lights around your Mac screen. Choose the bulbs, colors and placement from the menu bar.</p>
+      <p><a href="https://desktoplights.app/">Visit Desktop Lights</a></p>
+    </div>
+  </section>
+  <section class="app">
+    <img src="../icons/quietly-sudoku.png" alt="Quietly Sudoku app icon">
+    <div>
+      <h2>Quietly Sudoku</h2>
+      <p>Solve Sudoku offline on iPhone, iPad or Mac. Choose from five difficulty levels and get hints without ads.</p>
+      <p><a href="https://apps.apple.com/us/app/quietly-sudoku/id6821949804">View on App Store</a></p>
+    </div>
+  </section>
+  <section class="app">
+    <img src="../icons/mas.png" alt="MAS logo">
+    <div>
+      <h2>MAS website</h2>
+      <p><b>Free wishlist for all occasions!</b></p>
+      <p>MAS lets you build a wishlist for any occasion and share it with the people who matter — so every gift counts.</p>
+      <p><a href="https://www.masterwishlist.app/">Join for free</a></p>
+    </div>
+  </section>
 </main>
 %FOOTER%
 </body>

@@ -46,7 +46,7 @@ const peso = cents => cents === null ? 'Price on request' :
 
 function header(rel, current) {
   const link = (href, label, key) => `<a href="${rel}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="site"><a class="brand" href="${rel || './'}">works by msy<small>Michiko S. Yamamoto</small></a>` +
+  return `<header class="site"><a class="brand" href="${rel || './'}"><img src="${rel}msy-logo.png" alt="works by msy" width="180" height="47"><small>Michiko S. Yamamoto</small></a>` +
     `<nav aria-label="Site">${link(rel ? '' : './', 'shop', 'shop')}${link('apps/', 'apps', 'apps')}${link('about/', 'about', 'about')}</nav></header>`;
 }
 function footer(rel) {
