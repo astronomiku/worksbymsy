@@ -1,0 +1,50 @@
+/* thoughts: the journal look from the old Jekyll blog */
+.journal{display:grid;grid-template-columns:minmax(220px,26%) 1fr;width:min(1150px,94%);margin:12px auto 0;border-top:1px solid #e9e5dd;color:#302e29;font:18.9px/1.6 Georgia,serif}
+.journal a{color:#754e32}
+.journal .sidebar{background:#faf9f6;color:#736e64;padding:3rem 2rem;border-right:1px solid #e9e5dd}
+.journal .sidebar-inner{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto}
+.journal .sidebar-about h1{font:italic 2.7rem/1 Georgia,serif;letter-spacing:-.04em;margin:0 0 .6rem}
+.journal .sidebar-about h1 a{color:#302e29;text-decoration:none}
+.journal .sidebar-about p,.journal .post-date,.journal summary,.journal small,.journal .foot{font:.79rem/1.6 system-ui,sans-serif;color:#726a60}
+.journal .sidebar-about p{margin:0 0 2.4rem}
+.journal summary{cursor:pointer;list-style:none;padding:.75rem 0;border-top:1px solid #dedbd3;letter-spacing:.08em}
+.journal summary::-webkit-details-marker{display:none}
+.journal summary:after{content:'+';float:right}
+.journal details[open]>summary:after{content:'\2212'}
+.journal .sidebar-nav-item{color:#754e32;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-style:italic;margin-bottom:.6rem;text-decoration:none}
+.journal .sidebar-nav-item:hover{text-decoration:underline}
+.journal small{white-space:nowrap;font-size:.71rem}
+.journal .month{padding-left:.65rem}
+.journal .month summary{border:0;padding:.2rem 0 .6rem;letter-spacing:.02em}
+.journal .month .sidebar-nav-item{font-size:.92rem;padding-left:.5rem}
+.journal .all-link,.journal .archive-label{display:block;margin:1rem 0 .55rem;font:.82rem system-ui,sans-serif}
+.journal .all-link{color:#714930}
+.journal .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 1rem}
+.journal .chips a{color:#69492e;border:1px solid #ddd4c9;border-radius:2em;padding:.2em .7em;font:.76rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere;text-decoration:none}
+.journal .chips a:hover,.journal .chips a:focus{background:#efe9df}
+.journal .content{padding:3.5rem 1rem 2rem 4vw;max-width:calc(36rem + 4vw + 1rem)}
+.journal .post-date{display:block;margin:0}
+.journal .post-title{font:400 clamp(2.5rem,5vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:.55rem 0 1.8rem}
+.journal .post-title a{color:inherit;text-decoration:none}
+.journal .post,.journal .sidebar-nav-item{overflow-wrap:anywhere}
+.journal .post p{margin:0 0 1.25em}
+.journal .post img{max-width:100%;height:auto}
+.journal .post blockquote{margin:1em 0;padding-left:1em;border-left:3px solid #e9e5dd;color:#5b564e}
+.journal .post{margin-bottom:3rem}
+.journal .post+.post,.journal .foot{border-top:1px solid #e9e5dd;padding-top:2.8rem}
+.journal .foot{text-align:right;padding-top:1rem}
+.journal .pager{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;font:.85rem system-ui,sans-serif;margin:2rem 0}
+.journal .topic-group{margin:0 0 2.5rem;scroll-margin-top:1rem}
+.journal .topic-group h2{font:400 1.6rem/1.2 Georgia,serif;margin:0 0 .4rem}
+.journal .topic-group:target h2{text-decoration:underline;text-decoration-color:#c6ab8c}
+.journal .topic-group a{display:block;padding:.6rem 0;border-bottom:1px solid #ebe6de;text-decoration:none}
+.journal .topic-group time{display:block;font:.75rem system-ui,sans-serif;color:#726a60}
+.journal .back{font:.85rem system-ui,sans-serif}
+@media(max-width:47.999em){
+  .journal{grid-template-columns:1fr;width:100%}
+  .journal .sidebar{padding:1.5rem 7% .4rem;border-right:0;border-bottom:1px solid #e9e5dd}
+  .journal .sidebar-inner{position:static;max-height:28vh}
+  .journal .sidebar-about h1{font-size:2rem}
+  .journal .sidebar-about p{margin-bottom:.6rem}
+  .journal .content{padding:2rem 7%}
+}

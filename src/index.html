@@ -21,7 +21,7 @@ h1{font-size:clamp(36px,5vw,56px);letter-spacing:-.04em}
 h2{font-size:32px}
 h3{font-size:24px}
 small,.note{font:14px/1.55 Arial,sans-serif;color:#5e655f;display:block}
-.kicker{font:600 11px/1.65 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#686e66}
+.kicker{font:600 11px/1.65 Arial,sans-serif;letter-spacing:.15em;text-transform:lowercase;color:#686e66}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:white;border:1px solid var(--line);padding:10px 16px;min-height:42px}
 button:disabled{cursor:default;opacity:.55}
@@ -66,7 +66,7 @@ dialog::backdrop{background:#18201880}
 #story{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font:17px/1.55 Georgia,serif;overflow-wrap:anywhere}
 #story:empty{display:none}
 #story p{margin:0 0 1em;white-space:pre-line}
-#story h4{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#686e66;margin:1.6em 0 .5em}
+#story h4{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:lowercase;color:#686e66;margin:1.6em 0 .5em}
 #story hr{border:0;border-top:1px solid var(--line);margin:1.4em 0}
 #steps{font-size:13px;color:#686e66;white-space:nowrap}
 #thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -154,7 +154,7 @@ article h3 button{font:inherit;min-height:0}
 %HEADER%
 <main class="wrap">
   <div class="shophead">
-    <div><p class="kicker">Michiko Yamamoto</p><h1>Shop</h1></div>
+    <div><h1>Shop</h1></div>
     <button id="bag" class="primary" aria-label="Open cart">
       <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h16l1 13H1L2 7Z M6 9V5a4 4 0 0 1 8 0v4"/></svg>
       Cart <span id="count">0</span>

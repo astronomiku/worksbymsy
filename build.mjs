@@ -162,7 +162,7 @@ await writeFile(`${OUT}/sitemap.xml`, '<?xml version="1.0" encoding="UTF-8"?>\n<
 await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /pay/\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const files = (await readdir(`${OUT}/img`)).length;
-console.log(`Built ${products.length} works, ${thoughtPages.length - 2} posts, ${files} images${data.published ? ', catalog from ' + data.published : ''}.`);
+console.log(`Built ${products.length} works, ${thoughtPages.filter(p => /\/\d{4}\//.test(p)).length} posts, ${files} images${data.published ? ', catalog from ' + data.published : ''}.`);
 
 
 // ---------- thoughts (blog) ----------
@@ -266,50 +266,86 @@ async function buildThoughts() {
   const tmpl = await readFile('src/thoughts.html', 'utf8');
   const abs = u => !u ? '' : /^https?:/.test(u) ? u : SITE + (u.startsWith('/') ? u : '/' + u);
   const excerpt = p => p.text.length > 160 ? p.text.slice(0, 160).replace(/\s+\S*$/, '…') : p.text;
-  const chips = (p, rel) => p.tags.length
-    ? `<div class="chips">${p.tags.map(t => `<a href="${rel}thoughts/topics/#${tagId(t)}">${esc(t)}</a>`).join('')}</div>` : '';
+  const topics = new Map();
+  for (const p of posts) for (const t of p.tags) (topics.get(t) || topics.set(t, []).get(t)).push(p);
+  const topicNames = [...topics.keys()].sort();
+  const chips = (tags, rel) => tags.length
+    ? `<div class="chips">${tags.map(t => `<a href="${rel}thoughts/topics/#${tagId(t)}">${esc(t)}</a>`).join('')}</div>` : '';
+  const monthName = d => d.toLocaleDateString('en-US', {timeZone: 'Asia/Manila', month: 'long'}).toLowerCase();
+
+  // Sidebar: title, all posts, topics, archive by year and month (newest open), like the old blog.
+  function sidebar(rel) {
+    let archive = '', year = '', month = '';
+    posts.forEach((p, i) => {
+      if (p.parts.y + p.parts.m !== month) {
+        if (i) archive += '</details>';
+        if (p.parts.y !== year) {
+          if (i) archive += '</details>';
+          archive += `<details class="year"${i ? '' : ' open'}><summary>${p.parts.y}</summary>`;
+        }
+        archive += `<details class="month"${i ? '' : ' open'}><summary>${monthName(p.date)}</summary>`;
+      }
+      archive += `<a class="sidebar-nav-item" href="${rel}${p.path}"><span>${esc(p.title)}</span><small>${p.parts.d}</small></a>`;
+      year = p.parts.y; month = p.parts.y + p.parts.m;
+    });
+    if (posts.length) archive += '</details></details>';
+    return `<aside class="sidebar" id="top"><div class="sidebar-inner">` +
+      `<div class="sidebar-about"><h1><a href="${rel}thoughts/">thoughts</a></h1><p>michiko yamamoto</p></div>` +
+      `<nav class="sidebar-nav" aria-label="Journal navigation"><a class="all-link" href="${rel}thoughts/">all posts</a>` +
+      (topicNames.length ? `<details class="topics" open><summary>topics</summary>${chips(topicNames, rel)}</details>` : '') +
+      (posts.length ? `<div class="archive-label">archive</div>${archive}` : '') +
+      `</nav></div></aside>`;
+  }
   const page = async (path, rel, values) => {
     await mkdir(`${OUT}/${path}`, {recursive: true});
     await writeFile(`${OUT}/${path}index.html`, fill(tmpl, {
       SITE, REL: rel, CANONICAL: `${SITE}/${path}`, OG_TYPE: 'website',
-      HEADER: header(rel, 'thoughts'), FOOTER: footer(rel), ...values,
+      HEADER: header(rel, 'thoughts'), FOOTER: footer(rel), SIDEBAR: sidebar(rel), ...values,
       OG_IMAGE: values.OG_IMAGE ? `<meta property="og:image" content="${esc(values.OG_IMAGE)}">` : ''
     }));
   };
+  const article = (p, rel, link) => `<article class="post" id="${p.path.replace(/\W+/g, '-')}">` +
+    `<time class="post-date" datetime="${p.parts.iso}">${longDate(p.date)}</time>` +
+    `<h2 class="post-title">${link ? `<a href="${rel}${p.path}">${esc(p.title)}</a>` : esc(p.title)}</h2>\n${p.html}${chips(p.tags, rel)}</article>`;
 
-  // List page: newest first, whole posts (they're short), like the old blog.
-  await page('thoughts/', '../', {
-    TITLE: 'thoughts · michiko yamamoto', OG_TITLE: 'thoughts', DESCRIPTION: 'thoughts by michiko yamamoto',
-    BODY: '<h1>thoughts</h1>\n' + (posts.length ? posts.map(p =>
-      `<article class="post"><time class="post-date" datetime="${p.parts.iso}">${longDate(p.date)}</time>` +
-      `<h2 class="post-title"><a href="../${p.path}">${esc(p.title)}</a></h2>\n${p.html}${chips(p, '../')}</article>`
-    ).join('\n') : '<p>nothing here yet.</p>') + (posts.length ? '\n<p class="more"><a href="topics/">all topics</a></p>' : '')
-  });
+  // Post list: 10 whole posts per page, newest first. Page 1 is /thoughts/, then /thoughts/page2/ …
+  const PER_PAGE = 10;
+  const pageCount = Math.max(1, Math.ceil(posts.length / PER_PAGE));
+  const listPaths = [];
+  for (let n = 1; n <= pageCount; n++) {
+    const path = n === 1 ? 'thoughts/' : `thoughts/page${n}/`;
+    const rel = n === 1 ? '../' : '../../';
+    const items = posts.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+    const href = k => k === 1 ? `${rel}thoughts/` : `${rel}thoughts/page${k}/`;
+    const pager = pageCount > 1 ? `<nav class="pager" aria-label="Post pages">` +
+      `<span>${n > 1 ? `<a href="${href(n - 1)}">← newer posts</a>` : ''}</span><span>${n} of ${pageCount}</span>` +
+      `<span>${n < pageCount ? `<a href="${href(n + 1)}">older posts →</a>` : ''}</span></nav>` : '';
+    await page(path, rel, {
+      TITLE: n === 1 ? 'thoughts · michiko yamamoto' : `thoughts, page ${n} · michiko yamamoto`,
+      OG_TITLE: 'thoughts', DESCRIPTION: 'thoughts by michiko yamamoto',
+      BODY: `<main class="posts" id="first-post">${items.length ? items.map(p => article(p, rel, true)).join('\n') : '<p>nothing here yet.</p>'}</main>` +
+        pager + `<div class="foot"><a href="#first-post">back to top ↑</a></div>`
+    });
+    listPaths.push(path);
+  }
 
   // One page per post
-  for (const [i, p] of posts.entries()) {
+  for (const p of posts) {
     const rel = '../../../../../';
-    const newer = posts[i - 1], older = posts[i + 1];
-    const nav = (newer || older) ? `<p class="more">${newer ? `<a href="${rel}${newer.path}">← ${esc(newer.title)}</a>` : ''}` +
-      `${newer && older ? ' · ' : ''}${older ? `<a href="${rel}${older.path}">${esc(older.title)} →</a>` : ''}</p>` : '';
     await page(p.path, rel, {
       TITLE: `${esc(p.title)} · thoughts · michiko yamamoto`, OG_TITLE: esc(p.title), OG_TYPE: 'article',
       DESCRIPTION: esc(excerpt(p)), OG_IMAGE: abs(p.image),
-      BODY: `<article class="post"><time class="post-date" datetime="${p.parts.iso}">${longDate(p.date)}</time>` +
-        `<h1 class="post-title">${esc(p.title)}</h1>\n${p.html}${chips(p, rel)}</article>\n${nav}` +
-        `<p class="more"><a href="${rel}thoughts/">all thoughts</a></p>`
+      BODY: article(p, rel, false) + `<a class="back" href="${rel}thoughts/">← all posts</a>`
     });
   }
 
-  // Topics
-  const topics = new Map();
-  for (const p of posts) for (const t of p.tags) (topics.get(t) || topics.set(t, []).get(t)).push(p);
+  // Topics: every topic with its posts
   await page('thoughts/topics/', '../../', {
     TITLE: 'topics · thoughts · michiko yamamoto', OG_TITLE: 'topics', DESCRIPTION: 'thoughts by michiko yamamoto, by topic',
-    BODY: '<h1>topics</h1>\n' + [...topics.keys()].sort().map(t =>
-      `<section id="${tagId(t)}"><h2>${esc(t)}</h2><ul class="topic-list">` +
-      topics.get(t).map(p => `<li><time datetime="${p.parts.iso}">${longDate(p.date)}</time><a href="../../${p.path}">${esc(p.title)}</a></li>`).join('') +
-      '</ul></section>').join('\n')
+    BODY: '<main><h2 class="post-title">topics</h2>\n' + (topicNames.length ? topicNames.map(t =>
+      `<section class="topic-group" id="${tagId(t)}"><h2>${esc(t)}</h2>` +
+      topics.get(t).map(p => `<a href="../../${p.path}"><time datetime="${p.parts.iso}">${longDate(p.date)}</time>${esc(p.title)}</a>`).join('') +
+      '</section>').join('\n') : '<p>No topics yet.</p>') + `<a class="back" href="../../thoughts/">← all posts</a></main>`
   });
 
   // RSS feed
@@ -321,5 +357,5 @@ async function buildThoughts() {
     '\n</channel></rss>\n');
 
   if (!THOUGHTS_DIR) await rm(src, {recursive: true, force: true});
-  return ['thoughts/', 'thoughts/topics/', ...posts.map(p => p.path)];
+  return [...listPaths, 'thoughts/topics/', ...posts.map(p => p.path)];
 }
