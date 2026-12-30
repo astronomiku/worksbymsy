@@ -13,6 +13,9 @@ button{font:15px Arial,sans-serif;background:#262c27;color:white;border:0;paddin
 button:disabled{opacity:.55;cursor:default}
 #qr{display:block;width:min(260px,80%);margin:20px auto;border:1px solid #dcded9}
 #status{font:15px/1.5 Arial,sans-serif;color:#744429}
+.methods{display:flex;gap:8px;margin-top:20px}
+.methods button{flex:1;margin:0;background:white;color:#262c27;border:1px solid #dcded9}
+.methods button[aria-pressed=true]{background:#262c27;color:white;border-color:#262c27}
 #status.ok{color:#2f5d3a}
 </style>
 </head>
@@ -20,13 +23,16 @@ button:disabled{opacity:.55;cursor:default}
 %HEADER%
 <main class="prose">
   <h1>Send your payment</h1>
-  <p>If you placed an order and paid later, send your GCash details here. Use the order number and email from your order confirmation.</p>
+  <p>If you placed an order and paid later, send your payment receipt here. Use the order number and email from your order confirmation.</p>
+  <div class="methods" role="group" aria-label="Payment method">
+    <button type="button" data-method="GCash" aria-pressed="true">GCash</button>
+    <button type="button" data-method="BPI" aria-pressed="false">BPI</button>
+  </div>
   <img id="qr" src="%GCASH%" alt="GCash QR code for Michiko Yamamoto">
-  <p class="note">Pay the exact order total shown in your order email. Check the recipient name before confirming.</p>
+  <p class="note">Pay the exact order total shown in your order email. Check the recipient name before confirming. Both codes also work with Maya and most bank apps (InstaPay).</p>
   <form id="f">
     <label>Order number<input name="ref" required placeholder="MSY-XXXXXXXX-XXX" autocomplete="off" maxlength="20"></label>
     <label>Email used for the order<input name="email" type="email" required autocomplete="email" maxlength="160"></label>
-    <label>GCash reference number<input name="gcashRef" inputmode="numeric" required autocomplete="off" maxlength="24"></label>
     <label>Payment screenshot<input name="shot" type="file" accept="image/*" required></label>
     <button id="send">Send payment details</button>
   </form>
@@ -38,6 +44,14 @@ button:disabled{opacity:.55;cursor:default}
 <script>
 const params = new URLSearchParams(location.search);
 const form = document.getElementById('f'), status = document.getElementById('status');
+const QR = {GCash: document.getElementById('qr').getAttribute('src'), BPI: '../bpi-qr.png'};
+let payMethod = 'GCash';
+document.querySelectorAll('.methods button').forEach(b => b.onclick = () => {
+  payMethod = b.dataset.method;
+  document.getElementById('qr').src = QR[payMethod];
+  document.getElementById('qr').alt = payMethod + ' QR code for Michiko Yamamoto';
+  document.querySelectorAll('.methods button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+});
 if (params.get('order')) form.ref.value = params.get('order');
 form.onsubmit = async e => {
   e.preventDefault();
@@ -47,7 +61,7 @@ form.onsubmit = async e => {
   status.textContent = 'Sending…';
   try {
     const image = await shrinkImage(form.shot.files[0]);
-    const r = await post({action:'proof', ref:form.ref.value, email:form.email.value, gcashRef:form.gcashRef.value, image});
+    const r = await post({action:'proof', ref:form.ref.value, email:form.email.value, method:payMethod, image});
     if (!r || r.error) throw Error(r && r.error);
     form.hidden = true;
     status.className = 'ok';
