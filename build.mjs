@@ -16,7 +16,7 @@ const {storyBlocks} = require('./public/shared.js');
 const API = (process.env.APPS_SCRIPT_URL || '').trim();
 const SITE = (process.env.SITE_URL || 'https://worksbymsy.com').replace(/\/+$/, '');
 const SAMPLE = process.env.CATALOG_FILE;
-const EMAIL = 'michikosyamamoto@gmail.com';
+const EMAIL = 'michiko@worksbymsy.com';
 const OUT = 'dist';
 
 if (!API && !SAMPLE) throw Error('Set APPS_SCRIPT_URL (Apps Script web app URL ending in /exec).');
