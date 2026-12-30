@@ -113,6 +113,9 @@ article h3 button{font:inherit;min-height:0}
 #pay{margin-top:8px}
 #pay .amount{font:28px/1.2 Georgia,serif;margin:6px 0 2px}
 #qr{display:block;width:min(280px,80%);margin:18px auto;border:1px solid var(--line)}
+.methods{display:flex;gap:8px;margin-top:16px}
+.methods button{flex:1;min-height:44px}
+.methods button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 #pay ol{padding-left:20px;margin:12px 0}
 #proofStatus{margin-top:12px}
 #proofStatus.ok{color:#2f5d3a}
@@ -200,18 +203,21 @@ article h3 button{font:inherit;min-height:0}
       </fieldset>
     </form>
     <section id="pay" hidden aria-labelledby="payTitle">
-      <h3 id="payTitle">Pay with GCash</h3>
+      <h3 id="payTitle">Payment</h3>
       <p class="note">order <b id="payRef"></b></p>
       <p class="amount" id="payTotal"></p>
       <p class="note" id="payHold"></p>
+      <div class="methods" role="group" aria-label="Payment method">
+        <button type="button" data-method="GCash" aria-pressed="true">GCash</button>
+        <button type="button" data-method="BPI" aria-pressed="false">BPI</button>
+      </div>
       <img id="qr" alt="GCash QR code for Michiko Yamamoto">
       <ol class="note">
-        <li>Open GCash, tap Pay QR and scan the code, or save it and upload it in GCash.</li>
+        <li>Scan the code with <span class="via">GCash</span>, or save it and upload it in the app. Both codes also work with Maya and most bank apps (InstaPay).</li>
         <li>Pay the exact total above. Check the recipient name before confirming.</li>
-        <li>Enter the reference number from your GCash receipt and attach a screenshot below.</li>
+        <li>Attach a screenshot of your receipt below.</li>
       </ol>
       <form id="proofForm">
-        <label>GCash reference number<input name="gcashRef" inputmode="numeric" autocomplete="off" maxlength="24" required placeholder="e.g. 1234 567 890123"></label>
         <label>Payment screenshot<input type="file" name="shot" accept="image/*" required></label>
         <button class="primary" id="proofSend">Send payment details</button>
       </form>
@@ -535,7 +541,7 @@ $('proofForm').onsubmit = async e=>{
   status.textContent = 'Sending…';
   try {
     const image = await shrinkImage(file);
-    const result = demo ? {ok:true} : await post({action:'proof',ref:lastOrder.ref,email:lastOrder.email,gcashRef:form.gcashRef.value,image});
+    const result = demo ? {ok:true} : await post({action:'proof',ref:lastOrder.ref,email:lastOrder.email,method:payMethod,image});
     if (!result || result.error) throw Error(result && result.error);
     form.hidden = true;
     status.className = 'note ok';
@@ -545,11 +551,21 @@ $('proofForm').onsubmit = async e=>{
     $('proofSend').disabled = false;
   }
 };
+const QR = {GCash: DATA.gcash || '', BPI: 'bpi-qr.png'};
+let payMethod = 'GCash';
+function chooseMethod(method) {
+  payMethod = method;
+  $('qr').src = QR[method];
+  $('qr').alt = method+' QR code for Michiko Yamamoto';
+  document.querySelectorAll('.methods button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.method===method)));
+  document.querySelectorAll('.via').forEach(s=>s.textContent = method==='BPI' ? 'the BPI app' : 'GCash');
+}
+document.querySelectorAll('.methods button').forEach(b=>b.onclick=()=>chooseMethod(b.dataset.method));
 function start() {
   destination.replaceChildren(new Option('select a region',''));
   for(const zone of shippingConfig.zones) destination.add(new Option(zone,zone));
   $('freeNote').textContent = 'free shipping within '+shippingConfig.zones[0]+' on orders of '+money(shippingConfig.threshold)+' or more.';
-  $('qr').src = DATA.gcash || '';
+  chooseMethod('GCash');
   catalog = DATA.products;
   $('loading').textContent = catalog.length ? '' : 'No items are listed right now.';
   draw();
