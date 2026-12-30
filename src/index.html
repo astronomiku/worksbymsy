@@ -119,6 +119,9 @@ article h3 button{font:inherit;min-height:0}
 #pay ol{padding-left:20px;margin:12px 0}
 #proofStatus{margin-top:12px}
 #proofStatus.ok{color:#2f5d3a}
+.done{padding:8px 0 4px}
+.done #doneText{font:22px/1.4 Georgia,serif;color:#2f5d3a;margin-bottom:14px}
+.done .note{margin-top:8px}
 .kicker,h1,h2,h3,button,#loading,#lines .item strong,#sumLabel,#fields label,#toast,#pay label{text-transform:lowercase}
 #fields input,#fields textarea,#pay input{text-transform:none}
 @media(max-width:920px){.collection.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -203,6 +206,12 @@ article h3 button{font:inherit;min-height:0}
       </fieldset>
     </form>
     <section id="pay" hidden aria-labelledby="payTitle">
+      <div id="payDone" class="done" hidden role="status">
+        <p id="doneText"></p>
+        <p class="note">I’ll email you at <b id="doneEmail"></b>. If you don’t see my emails, please check your spam or junk folder.</p>
+        <p class="note">Order <b id="doneRef"></b></p>
+      </div>
+      <div id="payDetails">
       <h3 id="payTitle">Payment</h3>
       <p class="note">order <b id="payRef"></b></p>
       <p class="amount" id="payTotal"></p>
@@ -223,6 +232,7 @@ article h3 button{font:inherit;min-height:0}
       </form>
       <p id="proofStatus" class="note" role="status"></p>
       <small>Paying later? The QR code is also in your order email, and you can send your screenshot anytime at <a href="pay/">worksbymsy.com/pay</a>.</small>
+      </div>
     </section>
     <p id="problem" role="alert"></p>
     <p id="receipt" role="status"></p>
@@ -418,7 +428,18 @@ destination.onchange=()=>{$('agree').checked=false;cartShipping();$('problem').t
 $('agree').onchange=cartShipping;
 
 function openCart() {
-  if (!$('pay').hidden && lastOrder) { $('cart').showModal(); return; }
+  if (!$('pay').hidden && lastOrder && !bag.size) { $('cart').showModal(); return; }
+  if (!$('pay').hidden) {
+    // A new shopping session after an order: back to the normal cart.
+    $('pay').hidden = true;
+    $('payDone').hidden = true;
+    $('payDetails').hidden = false;
+    $('proofForm').reset();
+    $('proofSend').disabled = false;
+    $('proofStatus').textContent = '';
+    $('cartTitle').textContent = 'Your cart';
+    lastOrder = null;
+  }
   $('receipt').textContent = '';
   $('problem').textContent = '';
   $('form').hidden = true;
@@ -543,9 +564,14 @@ $('proofForm').onsubmit = async e=>{
     const image = await shrinkImage(file);
     const result = demo ? {ok:true} : await post({action:'proof',ref:lastOrder.ref,email:lastOrder.email,method:payMethod,image});
     if (!result || result.error) throw Error(result && result.error);
-    form.hidden = true;
-    status.className = 'note ok';
-    status.textContent = 'Thank you! I’ll check the payment in GCash and email you once it’s confirmed.';
+    status.textContent = '';
+    $('payDetails').hidden = true;
+    $('doneText').textContent = 'Thank you! I’ll check the payment in '+payMethod+' and email you once it’s confirmed.';
+    $('doneEmail').textContent = lastOrder.email;
+    $('doneRef').textContent = lastOrder.ref;
+    $('payDone').hidden = false;
+    $('cartTitle').textContent = 'Thank you';
+    $('cart').scrollTop = 0;
   } catch (err) {
     status.textContent = err.message || 'The upload did not go through. Please try again.';
     $('proofSend').disabled = false;
