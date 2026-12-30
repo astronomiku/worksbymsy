@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%TITLE% · %CATEGORY% · Works by MSY</title>
+<meta name="description" content="%DESCRIPTION%">
+<link rel="canonical" href="%URL%">
+<meta property="og:type" content="product">
+<meta property="og:title" content="%TITLE% · Michiko Yamamoto">
+<meta property="og:description" content="%DESCRIPTION%">
+<meta property="og:image" content="%OG_IMAGE%">
+<meta property="og:url" content="%URL%">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../site.css">
+<script type="application/ld+json">%JSONLD%</script>
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:48px;align-items:start;margin-top:28px}
+.pics{position:sticky;top:20px}
+.pics img{display:block;width:100%;height:auto;background:#faf9f6}
+.pics img+img{margin-top:16px}
+.kicker{font:600 11px/1.65 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#686e66;margin:0}
+h1{font:400 clamp(34px,4.5vw,52px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:6px 0 10px}
+.dims{font:19px/1.4 Georgia,serif;margin:0}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0;padding:16px 0;border-top:1px solid #dcded9;border-bottom:1px solid #dcded9}
+.buy b{font-size:20px;font-weight:500}
+.btn{display:inline-block;background:#262c27;color:white;text-decoration:none;padding:12px 18px;text-transform:lowercase}
+.btn.off{background:#bfc3bd;pointer-events:none}
+.story{font:17px/1.6 Georgia,serif}
+.story p{margin:0 0 1em;white-space:pre-line}
+.story h4{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#686e66;margin:1.6em 0 .5em}
+.story hr{border:0;border-top:1px solid #dcded9;margin:1.4em 0}
+.back{font-size:14px;color:#5e655f}
+@media(max-width:800px){.work{grid-template-columns:1fr;gap:20px}.pics{position:static}}
+</style>
+</head>
+<body>
+%HEADER%
+<main class="wrap">
+  <p><a class="back" href="../../#%SLUG%">← back to the shop</a></p>
+  <div class="work">
+    <div class="pics">%PHOTOS%</div>
+    <div>
+      <p class="kicker">%CATEGORY%</p>
+      <h1>%TITLE%</h1>
+      <p class="dims">%DETAILS%</p>
+      <div class="buy"><b>%PRICE%</b>%BUTTON%</div>
+      <div class="story">%STORY%</div>
+    </div>
+  </div>
+</main>
+%FOOTER%
+</body>
+</html>

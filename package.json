@@ -1,0 +1,11 @@
+{
+  "name": "worksbymsy",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "CATALOG_FILE=sample-catalog.json node build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

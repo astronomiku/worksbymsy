@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Works by MSY · Paintings and postcards by Michiko Yamamoto</title>
+<meta name="description" content="Original pastel and gouache paintings and A6 postcards by Michiko S. Yamamoto (MSY). Pay by GCash, shipped anywhere in the Philippines.">
+<link rel="canonical" href="%SITE%/">
+<meta property="og:title" content="Works by MSY · Michiko Yamamoto">
+<meta property="og:description" content="Original paintings and postcards by Michiko S. Yamamoto.">
+<meta property="og:image" content="%OG_IMAGE%">
+<meta property="og:url" content="%SITE%/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--ink:#262c27;--line:#dcded9;--paper:#f6f5f0;--accent:#744429}
+.shophead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 0 16px;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(36px,5vw,56px);letter-spacing:-.04em}
+h2{font-size:32px}
+h3{font-size:24px}
+small,.note{font:14px/1.55 Arial,sans-serif;color:#5e655f;display:block}
+.kicker{font:600 11px/1.65 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#686e66}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid var(--line);padding:10px 16px;min-height:42px}
+button:disabled{cursor:default;opacity:.55}
+button:hover:enabled{background:var(--paper)}
+:focus-visible{outline:3px solid #956740;outline-offset:3px}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover:enabled{background:#46534b}
+#bag{display:flex;align-items:center;gap:10px;border-radius:30px;padding:9px 18px;white-space:nowrap}
+#count{background:white;color:var(--ink);min-width:23px;border-radius:50%;font-size:14px;text-align:center}
+#filters{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 26px}
+#filters button,.title{border:0;background:none;padding:0;text-align:left}
+#filters button{font-size:15px;color:#626960;border-bottom:2px solid transparent;min-height:0}
+#filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+article{display:flex;flex-direction:column;min-width:0}
+.photo{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:0;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;min-width:0;object-fit:contain}
+.photo.stack{gap:2%;padding:7%}
+.stack img{width:32%;height:auto;box-shadow:0 3px 8px #0001}
+.stack img:first-child{transform:translateY(-12%)}
+.stack img:last-child{transform:translateY(12%)}
+.title:hover:enabled{text-decoration:underline;background:none}
+.spec{margin:5px 0 16px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.actions b{font-size:16px;font-weight:500}
+.actions button{font-size:14px;padding:9px 14px;white-space:nowrap;min-width:124px}
+dialog{padding:0;width:min(830px,96%);max-height:94dvh;overflow-y:auto;color:var(--ink);background:white;border:0;overscroll-behavior:contain}
+dialog::backdrop{background:#18201880}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:white;z-index:3;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar button{border:0;font-size:24px;padding:0 10px}
+#detail{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);gap:32px;padding:24px;align-items:start}
+#gallery{position:sticky;top:72px}
+#large{padding:0;background:#faf9f6;height:clamp(300px,68dvh,760px);cursor:zoom-in}
+#large img{display:block}
+#product{width:min(1240px,98%);max-width:98%;max-height:min(95dvh,1040px)}
+#product.expanded #detail{grid-template-columns:1fr}
+#product.expanded #large{height:min(78dvh,1000px);cursor:zoom-out}
+#product.expanded #info{display:none}
+#product h2{flex:1;font-size:clamp(20px,3vw,32px)}
+#info{padding:20px 6px 14px 0}
+#dimensions{margin-top:10px;font-size:19px;font-family:Georgia,serif}
+#info .actions{margin:20px 0}
+#story{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font:17px/1.55 Georgia,serif;overflow-wrap:anywhere}
+#story:empty{display:none}
+#story p{margin:0 0 1em;white-space:pre-line}
+#story h4{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#686e66;margin:1.6em 0 .5em}
+#story hr{border:0;border-top:1px solid var(--line);margin:1.4em 0}
+#steps{font-size:13px;color:#686e66;white-space:nowrap}
+#thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#thumbs button{padding:4px;width:62px;height:62px}
+#thumbs img{width:100%;height:100%;object-fit:contain}
+#thumbs [aria-pressed=true]{border:2px solid var(--ink)}
+#zoom{font-size:14px;padding:4px 10px;margin-top:10px;min-height:0}
+#cart{width:min(600px,96%)}
+.pad{padding:18px 24px 25px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:52px;height:68px;object-fit:contain}
+.item{flex:1;min-width:0;overflow-wrap:anywhere}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{padding:4px 8px;min-width:33px;min-height:36px}
+.total{display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:18px}
+#checkout,#send,#proofSend{width:100%;margin-top:18px}
+fieldset{padding:0;border:0;margin:18px 0 0;min-width:0}
+label{display:block;margin:12px 0;font-size:14px}
+input,textarea{display:block;width:100%;font-size:16px;padding:10px;border:1px solid #b0b6ae}
+#problem,#loading{color:var(--accent)}
+#problem{margin-top:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 22px;box-shadow:0 3px 10px #0002;z-index:8;max-width:94%;width:max-content}
+#toast:empty{display:none}
+#preview{padding:7px;text-align:center;background:#fff3df;font-size:14px}
+[hidden]{display:none!important}
+#grid{display:block}
+.collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 42px}
+.collection.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.sectionTitle{display:flex;align-items:center;gap:18px;margin:16px 0 26px;font-size:clamp(25px,3vw,36px)}
+.sectionTitle:after{content:"";height:1px;background:var(--line);flex:1}
+.collection+.sectionTitle{margin-top:76px}
+article .photo{background:#f7f6f2;padding:4%;aspect-ratio:1/1.09;cursor:zoom-in}
+article .photo:not(.stack) img{filter:drop-shadow(0 3px 4px #30241418)}
+article h3{margin-top:18px;font-size:clamp(24px,2.6vw,32px)}
+article h3 button{font:inherit;min-height:0}
+#cart select{background:white;border:1px solid #b0b6ae;padding:11px 8px;width:100%;min-width:0;border-radius:3px}
+#deliveryBox{margin:0 0 8px}
+#deliveryBox label{font-weight:600;margin:0 0 6px}
+.feeLine{display:flex;justify-content:space-between;gap:12px;padding:12px 0}
+#deliveryBox .total{border-top:1px solid var(--line);padding:12px 0}
+#fields .consent{display:flex;align-items:flex-start;gap:12px;background:#f4f5f1;padding:14px;cursor:pointer}
+#agree{flex:0 0 19px;width:19px;height:19px;accent-color:#35463e;margin:2px 0}
+#grand{text-align:right}
+#pay{margin-top:8px}
+#pay .amount{font:28px/1.2 Georgia,serif;margin:6px 0 2px}
+#qr{display:block;width:min(280px,80%);margin:18px auto;border:1px solid var(--line)}
+#pay ol{padding-left:20px;margin:12px 0}
+#proofStatus{margin-top:12px}
+#proofStatus.ok{color:#2f5d3a}
+.kicker,h1,h2,h3,button,#loading,#lines .item strong,#sumLabel,#fields label,#toast,#pay label{text-transform:lowercase}
+#fields input,#fields textarea,#pay input{text-transform:none}
+@media(max-width:920px){.collection.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  #detail{grid-template-columns:1fr;gap:12px;padding:12px}
+  #gallery{position:static}
+  #large{height:min(56dvh,600px)}
+  #info{padding:0 4px 16px}
+}
+@media(max-width:660px){
+  .pad,.bar{padding:14px}
+  h2{font-size:25px}
+  .collection,.collection.cards{grid-template-columns:minmax(0,1fr);gap:44px}
+  #steps{display:none}
+  .actions{flex-wrap:wrap}
+  article .photo{aspect-ratio:auto;padding:0;background:white}
+  article .photo:not(.stack) img{height:auto}
+  .photo.stack{aspect-ratio:1.4}
+  #filters{gap:16px;padding:10px 0 18px}
+  #filters button{font-size:13px}
+  .line{gap:8px;flex-wrap:wrap}
+  .line img{display:none}
+  .item{flex-basis:44%}
+  #bag{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<div id="preview" hidden>Preview · no orders or payments are sent</div>
+%HEADER%
+<main class="wrap">
+  <div class="shophead">
+    <div><p class="kicker">Michiko Yamamoto</p><h1>Shop</h1></div>
+    <button id="bag" class="primary" aria-label="Open cart">
+      <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h16l1 13H1L2 7Z M6 9V5a4 4 0 0 1 8 0v4"/></svg>
+      Cart <span id="count">0</span>
+    </button>
+  </div>
+  <nav id="filters" aria-label="Product categories"></nav>
+  <p id="loading" role="status"></p>
+  <div id="grid"></div>
+  <noscript><ul>%NOSCRIPT%</ul></noscript>
+</main>
+%FOOTER%
+<dialog id="product" aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button id="prev" aria-label="Previous work">←</button><span id="steps"></span><button id="next" aria-label="Next work">→</button><button id="closeProduct" aria-label="Close details">×</button></div>
+  <div id="detail">
+    <div id="gallery"><button id="large" class="photo" aria-label="Enlarge image"></button><button id="zoom">Enlarge image</button><div id="thumbs"></div></div>
+    <div id="info"><p class="kicker" id="type"></p><p id="dimensions"></p><div id="buy"></div><div id="story"></div></div>
+  </div>
+</dialog>
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="bar"><h2 id="cartTitle">Your cart</h2><button id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="pad">
+    <div id="lines"></div>
+    <div class="total" id="subtotalRow"><span id="sumLabel">Subtotal</span><strong id="sum"></strong></div>
+    <div id="deliveryBox" hidden>
+      <label for="delivery">shipping destination</label>
+      <select id="delivery" required></select>
+      <small id="freeNote"></small>
+      <div aria-live="polite">
+        <div class="feeLine"><span>shipping fee</span><span id="deliveryFee">—</span></div>
+        <div class="total"><strong>order total</strong><strong id="grand">—</strong></div>
+      </div>
+    </div>
+    <p class="note" id="terms" role="status"></p>
+    <button id="checkout" class="primary">Checkout</button>
+    <form id="form" hidden>
+      <fieldset id="fields">
+        <h3>Delivery details</h3>
+        <label>Full name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="160" required></label>
+        <label>Mobile number<input type="tel" name="mobile" autocomplete="tel" minlength="7" maxlength="24" required></label>
+        <label id="countryBox" hidden>destination country<input id="country" name="country" autocomplete="country-name" maxlength="80" disabled></label>
+        <label>address, city, province or state and postal code<textarea name="address" autocomplete="street-address" maxlength="500" rows="3" required></textarea></label>
+        <label>order notes (optional)<textarea name="note" rows="3" maxlength="500" placeholder="delivery instructions or a note for michiko"></textarea></label>
+        <p class="note">each piece is carefully packed to protect it in transit. please allow time for me to prepare your order. i’m unable to accommodate rush shipping. i’ll email you the tracking number as soon as your package ships.</p>
+        <label class="consent"><input id="agree" name="accepted" value="yes" type="checkbox" required><span id="notice"></span></label>
+        <input type="hidden" name="company" value="">
+        <small>Your details go to Michiko Yamamoto for order processing and delivery. Available items are held for 48 hours while you pay. You'll see the GCash QR code on the next step.</small>
+        <button class="primary" id="send">Continue to payment</button>
+      </fieldset>
+    </form>
+    <section id="pay" hidden aria-labelledby="payTitle">
+      <h3 id="payTitle">Pay with GCash</h3>
+      <p class="note">order <b id="payRef"></b></p>
+      <p class="amount" id="payTotal"></p>
+      <p class="note" id="payHold"></p>
+      <img id="qr" alt="GCash QR code for Michiko Yamamoto">
+      <ol class="note">
+        <li>Open GCash, tap Pay QR and scan the code, or save it and upload it in GCash.</li>
+        <li>Pay the exact total above. Check the recipient name before confirming.</li>
+        <li>Enter the reference number from your GCash receipt and attach a screenshot below.</li>
+      </ol>
+      <form id="proofForm">
+        <label>GCash reference number<input name="gcashRef" inputmode="numeric" autocomplete="off" maxlength="24" required placeholder="e.g. 1234 567 890123"></label>
+        <label>Payment screenshot<input type="file" name="shot" accept="image/*" required></label>
+        <button class="primary" id="proofSend">Send payment details</button>
+      </form>
+      <p id="proofStatus" class="note" role="status"></p>
+      <small>Paying later? The QR code is also in your order email, and you can send your screenshot anytime at <a href="pay/">worksbymsy.com/pay</a>.</small>
+    </section>
+    <p id="problem" role="alert"></p>
+    <p id="receipt" role="status"></p>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<script id="catalog" type="application/json">%CATALOG%</script>
+<script src="shared.js"></script>
+<script>
+const DATA = JSON.parse(document.getElementById('catalog').textContent);
+const API = DATA.api;
+const demo = !API;
+const $ = id => document.getElementById(id);
+const money = n => n === null ? 'Price on request' :
+  (n/100).toLocaleString('en-PH',{style:'currency',currency:'PHP',minimumFractionDigits:0,maximumFractionDigits:2});
+const bag = new Map();
+let catalog = [], filter = '', busy = false, timer, lastOrder = null;
+let requestId = crypto.randomUUID();
+
+function add(parent,tag,text='',cls='') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = cls;
+  parent.appendChild(node);
+  return node;
+}
+function button(parent,label,action,cls='') {
+  const b = add(parent,'button',label,cls);
+  b.type = 'button';
+  b.onclick = action;
+  return b;
+}
+function photo(parent,url,title) {
+  if (!url) { add(parent,'small','Photo unavailable'); return; }
+  const image = add(parent,'img');
+  image.alt = title;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.onerror = () => image.replaceWith(document.createTextNode('Photo unavailable'));
+  image.src = url;
+}
+function announce(text) {
+  clearTimeout(timer);
+  $('toast').textContent = text;
+  timer = setTimeout(() => $('toast').textContent = '',2500);
+}
+function quantity(p) { return bag.get(p.sku) || 0; }
+function selected() { return catalog.filter(p => quantity(p)>0); }
+function canAdd(p) {
+  if (quantity(p)>=p.stock || busy) return false;
+  return Object.keys(p.parts).every(key => {
+    const used = selected().reduce((n,item)=>n+(item.parts[key]||0)*quantity(item),0);
+    return used+p.parts[key]<=p.limits[key];
+  });
+}
+function syncButtons() {
+  $('count').textContent = Array.from(bag.values()).reduce((a,b)=>a+b,0);
+  document.querySelectorAll('[data-buy]').forEach(b => {
+    const p = catalog.find(x=>x.sku===b.dataset.buy);
+    const available = canAdd(p);
+    b.disabled = !available;
+    b.textContent = !p.stock ? (p.ordered?'Reserved':'Sold out') : available ? 'Add to cart' : quantity(p) ? 'In cart' : 'Limit reached';
+  });
+}
+function change(p,delta) {
+  if (busy || (delta>0 && !canAdd(p))) return;
+  const n = quantity(p)+delta;
+  if (n>0) bag.set(p.sku,n); else bag.delete(p.sku);
+  $('agree').checked=false;
+  syncButtons();
+  if ($('cart').open) drawCart();
+  else announce(p.name+' added to cart');
+}
+function buy(parent,p) {
+  const row = add(parent,'div','','actions');
+  add(row,'b',money(p.cents));
+  const b = button(row,'Add to cart',()=>{
+    if ($('product').open) $('product').close();
+    change(p,1);
+    openCart();
+  },'primary');
+  b.dataset.buy = p.sku;
+  b.setAttribute('aria-label','Add '+p.name+' · '+p.category+' to cart');
+}
+let currentWork;
+function browse(delta) {
+  const works = catalog.filter(p=>!filter || p.category===filter);
+  details(works[(works.indexOf(currentWork)+delta+works.length)%works.length]);
+}
+function zoomWork() {
+  const expanded=$('product').classList.toggle('expanded');
+  $('zoom').textContent=expanded?'Show details':'Enlarge image';
+  $('large').setAttribute('aria-label',$('zoom').textContent);
+  $('product').scrollTop=0;
+}
+$('zoom').onclick=zoomWork;
+$('large').onclick=zoomWork;
+$('prev').onclick=()=>browse(-1);
+$('next').onclick=()=>browse(1);
+$('product').addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); browse(e.key==='ArrowLeft'?-1:1); }
+});
+$('product').addEventListener('close',()=>{
+  if($('product').classList.contains('expanded')) zoomWork();
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+});
+function details(p) {
+  currentWork=p;
+  const works=catalog.filter(x=>!filter||x.category===filter);
+  $('steps').textContent=(works.indexOf(p)+1)+' / '+works.length;
+  $('prev').disabled=$('next').disabled=works.length<2;
+  $('dimensions').textContent=p.details;
+  $('title').textContent = p.name;
+  $('type').textContent = p.category;
+  renderStory($('story'), p.desc===p.details?'':p.desc);
+  for (const id of ['thumbs','large','buy']) $(id).replaceChildren();
+  const choose = i => {
+    $('large').replaceChildren();
+    photo($('large'),p.photos[i],p.name);
+    Array.from($('thumbs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  };
+  if (p.photos.length>1) p.photos.forEach((url,i)=>{
+    const b = button($('thumbs'),'',()=>choose(i));
+    b.setAttribute('aria-label','Show photo '+(i+1));
+    photo(b,url,p.name);
+  });
+  choose(0);
+  buy($('buy'),p);
+  syncButtons();
+  history.replaceState(null,'','#'+p.slug);
+  if (!$('product').open) $('product').showModal();
+  $('product').scrollTop = 0;
+}
+function draw() {
+  $('grid').replaceChildren();
+  $('filters').replaceChildren();
+  for (const category of ['',...new Set(catalog.map(p=>p.category))]) {
+    const b = button($('filters'),category || 'All works',()=>{ filter=category; draw(); });
+    b.setAttribute('aria-pressed',String(filter===category));
+  }
+  let section, previous;
+  for (const p of catalog.filter(p=>!filter || p.category===filter)) {
+    if (p.category!==previous) {
+      previous=p.category;
+      add($('grid'),'h2',p.category,'sectionTitle');
+      section=add($('grid'),'section','','collection'+(/postcard/i.test(previous)?' cards':''));
+    }
+    const card = add(section,'article');
+    const stack = Object.keys(p.parts).length>1 && p.photos.length===3;
+    const pic = button(card,'',()=>details(p),stack?'photo stack':'photo');
+    pic.setAttribute('aria-label','View '+p.name+' · '+p.category);
+    if (stack) p.photos.forEach(url=>photo(pic,url,p.name));
+    else photo(pic,p.photos[0],p.name);
+    button(add(card,'h3'),p.name,()=>details(p),'title');
+    add(card,'small',p.details || (p.desc||'').split('\n')[0].slice(0,70),'spec');
+    buy(card,p);
+  }
+  syncButtons();
+}
+let shippingConfig = DATA.shipping, shippingCents=null;
+const destination=$('delivery');
+function shippingCart() { return selected().map(p=>({sku:p.sku,qty:quantity(p),cents:p.cents})); }
+function cartShipping() {
+  const cart=shippingCart(), zone=destination.value;
+  const quote=cart.some(p=>p.cents===null);
+  const subtotal=cart.reduce((s,p)=>s+(p.cents||0)*p.qty,0);
+  const fee=shippingFee(shippingConfig,cart,zone);
+  const abroad=fee==='quote';
+  shippingCents=fee;
+  $('checkout').textContent=abroad?'request a shipping quote':'checkout';
+  $('send').textContent=busy?'sending…':abroad?'send quote request':'continue to payment';
+  $('countryBox').hidden=!abroad;
+  $('country').required=abroad;
+  $('country').disabled=!abroad;
+  $('deliveryBox').hidden=!cart.length;
+  destination.disabled=busy;
+  $('deliveryFee').textContent=abroad?'by quote':fee===null?'—':fee===0?'free':money(fee);
+  $('grand').textContent=quote?'price needed':abroad?'pending quote':fee===null?'—':money(subtotal+fee);
+  $('terms').textContent=!cart.length?'':quote?'a price is needed for this item before checkout.':
+    !zone?'select your shipping destination to see your total.':
+    abroad?'enter your address to request an international shipping quote. i’ll email you the total before payment.':
+    fee===null?'shipping is not available for this combination yet.':
+    zone===shippingConfig.zones[0] && subtotal>=shippingConfig.threshold?'free Metro Manila shipping applied.':
+    'please make sure your shipping address matches your selected destination.';
+  const blocked=fee===null || quote;
+  if(blocked) $('form').hidden=true;
+  $('checkout').disabled=busy || blocked;
+  $('send').disabled=busy || blocked || !$('agree').checked;
+  $('checkout').hidden=!cart.length || !$('form').hidden;
+  $('notice').textContent=shippingConfig.notice;
+}
+destination.onchange=()=>{$('agree').checked=false;cartShipping();$('problem').textContent='';};
+$('agree').onchange=cartShipping;
+
+function openCart() {
+  if (!$('pay').hidden && lastOrder) { $('cart').showModal(); return; }
+  $('receipt').textContent = '';
+  $('problem').textContent = '';
+  $('form').hidden = true;
+  drawCart();
+  $('cart').showModal();
+  $('cart').scrollTop = 0;
+}
+function drawCart() {
+  const chosen = selected();
+  $('lines').replaceChildren();
+  if (!chosen.length) add($('lines'),'p','Your cart is empty.');
+  let total = 0, quotes = false;
+  for (const p of chosen) {
+    const n = quantity(p);
+    const row = add($('lines'),'div','','line');
+    if (p.photos[0]) photo(row,p.photos[0],p.name);
+    const info = add(row,'div','','item');
+    add(info,'strong',p.name);
+    add(info,'small',p.category);
+    const controls = add(row,'div','','stepper');
+    const minus = button(controls,'−',()=>change(p,-1));
+    minus.disabled = busy;
+    minus.setAttribute('aria-label','Remove one '+p.name);
+    add(controls,'span',String(n));
+    const plus = button(controls,'+',()=>change(p,1));
+    plus.setAttribute('aria-label','Add one '+p.name);
+    plus.disabled = !canAdd(p);
+    if (p.cents===null) quotes=true; else total+=p.cents*n;
+    add(row,'span',p.cents===null?'To quote':money(p.cents*n));
+  }
+  $('subtotalRow').hidden = !chosen.length;
+  $('sumLabel').textContent = quotes ? 'Priced items only' : 'Subtotal';
+  $('sum').textContent = quotes && !total ? 'To quote' : money(total);
+  cartShipping();
+  $('closeCart').disabled = busy;
+  $('closeCart').textContent = busy ? '…' : '×';
+}
+$('bag').onclick = openCart;
+$('closeProduct').onclick = ()=>$('product').close();
+$('closeCart').onclick = ()=>$('cart').close();
+$('cart').oncancel = e=>{if (busy) e.preventDefault();};
+$('checkout').onclick = ()=>{
+  $('form').hidden = false;
+  $('checkout').hidden = true;
+  $('form').elements.namedItem('name').focus();
+};
+function reloadStock() {
+  if (demo || busy || document.hidden) return;
+  fetch(API+'?action=stock').then(r=>r.json()).then(rows=>{
+    if (busy || !Array.isArray(rows) || !rows.length) return;
+    const latest=new Map(rows.map(r=>[r.sku,r]));
+    catalog.forEach(p=>Object.assign(p,latest.get(p.sku)||{stock:0,ordered:false}));
+    syncButtons();
+    if ($('cart').open && bag.size && $('pay').hidden) drawCart();
+  }).catch(()=>{});
+}
+function finish(result, email) {
+  busy = false;
+  $('fields').disabled = false;
+  if (!result || result.error) {
+    $('problem').textContent = result && result.error || 'No confirmation received. Please try again on this page before reloading.';
+    drawCart();
+    syncButtons();
+    return;
+  }
+  const total = result.total;
+  reloadStock();
+  bag.clear();
+  requestId = crypto.randomUUID();
+  $('form').reset();
+  destination.value='';
+  drawCart();
+  syncButtons();
+  $('lines').replaceChildren();
+  $('subtotalRow').hidden = true;
+  $('deliveryBox').hidden = true;
+  $('terms').textContent = '';
+  $('form').hidden = true;
+  $('checkout').hidden = true;
+  if (result.international) {
+    $('receipt').textContent = 'Thank you. Your reference is '+result.reference+'. I’ll email you the international shipping cost before you pay. Please check your spam folder if you don’t see it.';
+  } else {
+    lastOrder = {ref:result.reference, email};
+    $('cartTitle').textContent = 'Almost done';
+    $('payRef').textContent = result.reference;
+    $('payTotal').textContent = typeof total==='number' ? money(Math.round(total*100)) : '';
+    $('payHold').textContent = result.deadline ? 'Your items are reserved until '+result.deadline+'.' : '';
+    $('pay').hidden = false;
+  }
+  $('cart').scrollTop=0;
+}
+$('form').onsubmit = e=>{
+  e.preventDefault();
+  if (busy || !bag.size) return;
+  const data = Object.fromEntries(new FormData(e.target));
+  if (shippingCents===null || !$('agree').checked) return;
+  data.zone=destination.value;
+  data.fee=shippingCents;
+  data.notice=shippingConfig.notice;
+  data.id = requestId;
+  data.cart = shippingCart();
+  busy = true;
+  $('fields').disabled = true;
+  $('problem').textContent = '';
+  drawCart();
+  if (demo) {
+    const sub = data.cart.reduce((s,p)=>s+p.cents*p.qty,0);
+    return setTimeout(()=>finish({reference:'MSY-PREVIEW0-000',total:(sub+(shippingCents==='quote'?0:shippingCents))/100,international:shippingCents==='quote',deadline:'(48 hours from now)'},data.email),400);
+  }
+  post({action:'order',order:data}).then(r=>finish(r,data.email)).catch(()=>finish(null));
+};
+$('proofForm').onsubmit = async e=>{
+  e.preventDefault();
+  if (!lastOrder) return;
+  const form = e.target, status = $('proofStatus');
+  const file = form.shot.files[0];
+  status.className = 'note';
+  if (!file) return;
+  $('proofSend').disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const image = await shrinkImage(file);
+    const result = demo ? {ok:true} : await post({action:'proof',ref:lastOrder.ref,email:lastOrder.email,gcashRef:form.gcashRef.value,image});
+    if (!result || result.error) throw Error(result && result.error);
+    form.hidden = true;
+    status.className = 'note ok';
+    status.textContent = 'Thank you! I’ll check the payment in GCash and email you once it’s confirmed.';
+  } catch (err) {
+    status.textContent = err.message || 'The upload did not go through. Please try again.';
+    $('proofSend').disabled = false;
+  }
+};
+function start() {
+  destination.replaceChildren(new Option('select a region',''));
+  for(const zone of shippingConfig.zones) destination.add(new Option(zone,zone));
+  $('freeNote').textContent = 'free shipping within '+shippingConfig.zones[0]+' on orders of '+money(shippingConfig.threshold)+' or more.';
+  $('qr').src = DATA.gcash || '';
+  catalog = DATA.products;
+  $('loading').textContent = catalog.length ? '' : 'No items are listed right now.';
+  draw();
+  const params = new URLSearchParams(location.search);
+  const wanted = catalog.find(p=>p.sku===String(params.get('add')||'').toUpperCase());
+  if (wanted) {
+    history.replaceState(null,'',location.pathname);
+    if (canAdd(wanted)) change(wanted,1);
+    openCart();
+  } else if (location.hash) {
+    const p = catalog.find(x=>x.slug===decodeURIComponent(location.hash.slice(1)));
+    if (p) details(p);
+  }
+  addEventListener('hashchange',()=>{
+    const p = catalog.find(x=>x.slug===decodeURIComponent(location.hash.slice(1)));
+    if (p) details(p);
+  });
+  if (demo) $('preview').hidden = false;
+  reloadStock();
+  setInterval(reloadStock,120000);
+  document.addEventListener('visibilitychange',reloadStock);
+}
+start();
+</script>
+</body>
+</html>
